@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <!-- ENCODAGE UTF-8 pour accents français + VIEWPORT mobile obligatoire -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ma</title>
+    
+    <!-- FONT AWESOME CDN : icônes gratuites (home, user, settings...) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* ========================================
+           RESET CSS : SUPPRIME MARGE/PADDING PAR DÉFAUT
+           ======================================== */
+        * {
+            margin: 0;      /* Pas de marge par défaut */
+            padding: 0;     /* Pas de padding par défaut */
+            box-sizing: border-box; /* Largeur = contenu + padding + bordure */
+        }
+
+        /* ========================================
+           BODY : LAYOUT FLEX VERTICAL COMPLET ÉCRAN
+           ======================================== */
+ :root {
+            --bg-primary: #1a1a2e;
+            --bg-secondary:#16213e;
+            --accent-cyan:#00D4FF;
+            --accent-green:#00FF88;
+            --text-primary:#ffffff;
+          --text-secondary:#a0a0a0;
+            --shadow: 0 10px 30px rgba(0,212,255,0.1);
+            --transition: all 0.3s cubic-bezier(0.4,0,0.2,1);
+        }          
+        body {
+            font-family: 'poppins', sans-serif;
+            /* FOND BEAU */
+            background: var(--bg-primary);
+            height: 100vh;              /* HAUTEUR 100% écran */
+            overflow: hidden;           /* PAS DE SCROLL BODY */
+            display: flex;
+            flex-direction: column;     /* COLONNE : top -> content -> bottom */
+         color: white;   
+        }
+
+        /* ========================================
+           NAVBAR SUPÉRIEURE FIXE (TOUJOURS VISIBLE)
+           ======================================== */
+        .navbar-top {
+            position: fixed;        /* FIXE à l'écran */
+            top: 0; left: 0; right: 0;  /* Étire sur toute largeur */
+            height: 60px;           /* Hauteur fixe */
+            /* EFFET VERRE FUMÊ (glassmorphism) */
+            background: var(--accent-cyan);
+            display: flex;
+            align-items: center;        /* CENTRE VERTICAL */
+            justify-content: space-between; /* ESPACE entre boutons/titre */
+            padding: 0 20px;
+            z-index: 1000;          /* AU-DESSUS DE TOUT */
+            box-shadow: var(--shadow);
+            border-radius: 20px;
+        }
+
+        /* BOUTONS NAVBAR TOP */
+        .navbar-top button {
+            /* GRADIENT COLORÉ */
+            background: none;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 25px;    /* ARRONDIS */
+            font-size: 16px;
+            cursor: pointer;
+            transition: transform 0.2s; /* ANIMATION SURVOL */
+        }
+
+        .navbar-top button:hover {
+            transform: scale(1.05); /* GROSIT 5% survol */border-radius: 20px;
+        }
+
+        .navbar-top h1 {
+            font-size: 20px;
+            font-weight: 700;
+            color: #333;
+        }
+
+        /* ========================================
+           CONTENU PRINCIPAL : SCROLL VERTICAL UNIQUEMENT
+           ======================================== */
+        .main-content {
+            flex: 1;                    /* PREND TOUT ESPACE DISPONIBLE */
+            overflow-y: auto;           /* SCROLL VERTICAL SEULEMENT */
+            overflow-x: hidden;         /* PAS DE SCROLL HORIZONTAL */
+            margin-top: 60px;           /* ESPACE POUR NAVBAR TOP */
+            margin-bottom: 70px;        /* ESPACE POUR NAVBAR BOTTOM */
+            padding: 10px;
+            scroll-behavior: smooth;    /* SCROLL FLUIDE */
+       
+         }
+
+        /* ========================================
+           ONGLETS : CACHÉS PAR DÉFAUT
+           ======================================== */
+        .tab-content {
+            display: none;              /* INVISIBLE */
+            animation: fadeIn 0.3s ease-in; /* ANIMATION APPARITION */
+        }
+
+        .tab-content.active {
+            display: block;             /* VISIBLE */
+        }
+
+        /* ANIMATION FADE-IN */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ========================================
+           ACCUEIL : SCROLL HORIZONTAL CARDS
+           ======================================== */
+        .home-cards {
+            display: flex;              /* ALIGNE CARDS HORIZONTAL */
+            overflow-x: auto;           /* SCROLL HORIZONTAL UNIQUEMENT */
+            scroll-snap-type: x mandatory; /* SNAP AUTOMATIQUE (arrêt précis) */
+            gap: 15px;      
+          /* ESPACE ENTRE CARDS */
+            padding-bottom: 20px;
+            /* CACHE BARRE SCROLL */
+            scrollbar-width: none; /* Firefox */
+     }
+
+        .home-cards::-webkit-scrollbar {
+            display: none; /* Chrome/Safari */
+        }
+
+        /* CHAQUE CARTE */
+        .home-card {
+                            flex: 0 0 250 px;            /* LARGEUR FIXE 250px */
+            
+            background: none;
+            border-radius: 20px;
+            padding: 15px 15px;            
+            scroll-snap-align: start;   /* SNAP AU DÉBUT CARTE */
+            border: 2px solid white;
+            transition: transform 0.3s;
+     }
+
+        /* ========================================
+           SECTIONS VERTICALES (autres onglets)
+           ======================================== */
+        .tab-section {
+            background: flur;
+            text-align: center;
+            border-radius: 20px;
+            
+            padding: 10px 5px;
+            margin-bottom: 20px;
+            box-shadow: 0 0 10px var(--accent-cyan);          
+                         /* HAUTEUR FIXE → SCROLL INTERNE */
+            overflow-y: auto;           /* SCROLL VERTICAL DANS SECTION */
+        }
+
+        /* ========================================
+           NAVBAR INFÉRIEURE FIXE (5 ICÔNES)
+           ======================================== */
+        .navbar-bottom {
+            position: fixed;
+            bottom: 0; left: 0; right: 0;
+            height: 70px;
+            background: var(--accent-cyan);
+            backdrop-filter: blur(20px);
+            display: flex;
+            justify-content: space-around; /* 5 ÉLÉMENTS ÉGALEMENT ESPACÉS */
+            align-items: center;
+            z-index: 1000;
+            padding: 10px 0;
+       border-top-right-radius: 20px;padding: 5px;
+  border-top-left-radius: 20px;
+ }
+
+        /* CHAQUE ICÔNE + TEXTE */
+        .nav-item {
+            display: flex;
+            flex-direction: column;     /* ICÔNE AU-DESSUS TEXTE */
+            align-items: center;
+            color: white;
+            text-decoration: none;
+            font-size: 10px;
+            padding: 5px 10px;
+            border-radius: 15px;
+            transition: all 0.3s;       /* TOUS EFFETS ANIMÉS */
+            cursor: pointer;
+        }
+
+        .nav-item i {
+            font-size: 24px;
+            margin-bottom: 4px;
+        }
+
+        .nav-item.active {
+            background: rgba(255,255,255,0.2);
+            transform: scale(1.1);      /* GROSIT ONGLETS ACTIF */
+        }
+        
+        /* ========================================
+        MES COMMANDES ET CAPT ======================================== */
+button{
+text-align:center;
+    background-color: var(--accent-cyan);
+    padding: 10px 30px;
+    border-radius: 20px;
+    
+    
+}
+        /* RESPONSIVE MOBILE */
+        @media (max-width: 480px) {
+            .home-card {
+                flex: 0 0 220px;        /* CARDS PLUS PETITES SUR PETITS écrans */
+            }
+        }
+        li{
+            font-size: 70px;
+            color: var(--accent-cyan);
+        
+        }
+        h3{
+            margin-bottom:15px;
+            margin-left: auto;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- ========================================
+         NAVBAR SUPÉRIEURE (FIXE EN HAUT)
+         ======================================== -->
+    <nav class="navbar-top">
+        <!-- BOUTON GAUCHE -->
+        <button onclick="alert('Retour en arrière !')">
+            <i class="fas fa-arrow-left"></i> 
+        </button>
+        <!-- TITRE CENTRE -->
+        <h1>NOX WireLess</h1>
+        <!-- BOUTON DROIT -->
+        <button onclick="alert('Menu ouvert !')">
+            <i class="fas fa-bars"></i>
+        </button>
+    </nav>
+
+    <!-- ========================================
+         CONTENU PRINCIPAL SCROLLABLE
+         ======================================== -->
+    <main class="main-content">
+        <!-- ========================================
+             ONGLETS (un seul visible à la fois)
+             ======================================== -->
+        
+        <!-- ACCUEIL : SCROLL HORIZONTAL -->
+        <section id="accueil" class="tab-content active">
+            <!-- CARROUSEL HORIZONTAL -->
+            <div class="home-cards">
+                <div class="home-card">
+                    <i class="fa fa-wifi fa-lg"></i>
+                </div>
+                <div class="home-card">
+                    <i class="fa fa-fan"></i>
+
+                    
+                </div>
+                <div class="home-card">
+                    <i class="fa fa-lightbulb"></i>
+                 
+                </div>
+                <div class="home-card">
+                    <h3><i class="fa fa-download"></i>
+
+recevoir</h3>
+          
+                </div>
+                <div class="home-card">
+                    <h3><i class="fa fa-database"></i>
+           
+                </div>
+            </div>
+            <!-- SECTION VERTICALE --><h3>Température et Humidité</h3>
+            <div class="tab-section">
+                
+            <li>40°C</li><li>35 %</li>
+            </div>
+            <h3>Commander Leds</h3> <div class="tab-section">
+                
+  <a href="#"><button>ON</button></a>
+  <a href="#"><button>OFF</button></a>
+            </div>
+           <h3>Détecteur de Mouvement</h3>  <div class="tab-section">
+                
+                <p>capteur de mouvement pour plus de sécurité</p>
+            </div>
+        </section>
+
+        <!-- SERVICES : SCROLL VERTICAL -->
+        <section id="services" class="tab-content">
+            <div class="tab-section">
+                <h2>Commande</h2>
+                <p>Zéro clichés pour le moment.</p>
+                <!-- AJOUTEZ BEAUCOUP DE TEXTE ICI POUR SCROLL -->
+                <p>A revoire plus tard</p>
+            </div>
+        </section>
+
+        <!-- MESSAGES -->
+        <section id="messages" class="tab-content">
+            <div class="tab-section">
+                <h2>Visual</h2>
+                <p>plus tard.</p>
+            </div>
+        </section>
+
+        <!-- PROFIL -->
+      <section id="profil" class="tab-content">
+            <div class="tab-section">
+                <h2>Échange</h2>
+                <p>Informations .</p>
+            </div>
+        </section>
+
+        <!-- PARAMÈTRES -->
+        <section id="parametres" class="tab-content">
+            <div class="tab-section">
+                <h2><i class="fas fa-sliders-h"></i> Paramètres</h2>
+                <p>Options de configuration. , etc.</p>
+            </div>
+        </section>
+    </main>
+
+    <!-- ========================================
+         NAVBAR INFÉRIEURE (5 ICÔNES FIXES)
+         ======================================== -->
+    <nav class="navbar-bottom">
+        <div class="nav-item active" onclick="switchTab('accueil')">
+            <i class="fas fa-home"></i>
+            Accueil
+        </div>
+        <div class="nav-item" onclick="switchTab('services')">
+            <i class="fas fa-rocket"></i>
+            commande
+        </div>
+        <div class="nav-item" onclick="switchTab('messages')">
+            <i class="fas fa-tv"></i>
+            visual
+        </div>
+        <div class="nav-item" onclick="switchTab('profil')">
+          <i class="fa fa-exchange"></i>
+Échange
+        </div>
+        <div class="nav-item" onclick="switchTab('parametres')">
+            <i class="fas fa-sliders-h"></i>
+            Paramètres
+        </div>
+    </nav>
+
+    <!-- ========================================
+         JAVASCRIPT : NAVIGATION ONGLETS
+         ======================================== -->
+    <script>
+        function switchTab(tabId) {
+            // 1️⃣ MASQUER TOUS LES ONGLETS
+            const contents = document.querySelectorAll('.tab-content');
+            contents.forEach(content => content.classList.remove('active'));
+
+            // 2️⃣ AFFICHER ONGLETS SÉLECTIONNÉ
+            document.getElementById(tabId).classList.add('active');
+
+            // 3️⃣ MISE À JOUR NAVBAR BOTTOM (icône active)
+            const items = document.querySelectorAll('.nav-item');
+            items.forEach(item => item.classList.remove('active'));
+            event.currentTarget.classList.add('active'); // CET ICI CLIQUE
+
+            // 4️⃣ SCROLL HAUT AUTOMATIQUE
+            document.querySelector('.main-content').scrollTop = 0;
+        }
+    </script>
+</body>
+</html>
